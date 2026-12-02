@@ -1,60 +1,123 @@
-# LeetCode 26 & 27 – Array Problems (C++)
+# LeetCode 26 – Remove Duplicates from Sorted Array
 
-Both problems helped me understand how to modify arrays in-place using the Two Pointer technique. However, the conditions and logic used in each problem are different.
+**Topic:** Arrays, Two Pointers  
+**Language:** C++  
+**Difficulty:** Easy
+
+## Problem Statement
+
+Given a sorted array, remove the duplicates in-place so that each unique element appears only once. Return the number of unique elements.
+
+## Approach
+
+1. Calculate the size of the array using `nums.size()`.
+2. Initialize two pointers: `i = 0` and `j = 1`.
+3. Use `j` to traverse the array and check each element.
+4. Compare `nums[j]` with `nums[i]`.
+5. If both elements are different, increment `i` and place `nums[j]` at `nums[i]`.
+6. If both elements are equal, skip the duplicate.
+7. Return `i + 1` because `i` represents the index of the last unique element.
+
+## C++ Solution
+
+```cpp
+class Solution {
+public:
+    int removeDuplicates(vector<int>& nums) {
+        int n = nums.size();
+        int i = 0;
+
+        for(int j = 1; j < n; j++) {
+            if(nums[j] != nums[i]) {
+                i++;
+                nums[i] = nums[j];
+            }
+        }
+
+        return i + 1;
+    }
+};
+```
+
+## Complexity Analysis
+
+- Time Complexity: O(n), because we traverse the array once.
+- Auxiliary Space Complexity: O(1), because no extra array is used.
+
+## What I Learned
+
+- How to use the Two Pointer technique.
+- How to remove duplicates without creating another array.
+- How sorted arrays make duplicate detection easier.
+- Why we return `i + 1` instead of `i`.
+
+## Mistakes I Corrected
+
+- Initially confused the roles of the two pointers.
+- Understood why `j` starts from index 1.
+- Learned how to compare the current element with the last unique element.
+- Understood why the final count is `i + 1`.
 
 ---
 
-## Problem 26: Remove Duplicates from Sorted Array
+# LeetCode 27 – Remove Element
 
-**Approach:**
+**Topic:** Arrays, Two Pointers  
+**Language:** C++  
+**Difficulty:** Easy
 
-I used two pointers, `i` and `j`, to identify and store unique elements.
+## Problem Statement
 
-- `i` keeps track of the position of the last unique element.
-- `j` traverses the array to find new unique elements.
-- Since the array is sorted, I compare the current element with the previous unique element.
-- If they are different, I move `i` forward and place the new unique element at that position.
-- Finally, I return `i + 1` because indexing starts from zero.
+Given an array of integers and an integer `val`, remove all occurrences of `val` in-place. Return the number of elements that are not equal to `val`.
 
-**Key Learning:** Since the array is sorted, duplicate elements are adjacent. This makes it possible to identify unique elements by comparing neighboring values.
+## Approach
 
-**Time Complexity:** O(n)  
-**Space Complexity:** O(1)
+1. Calculate the size of the array using `nums.size()`.
+2. Initialize a pointer `i = 0` to track the position where the next valid element should be placed.
+3. Use another pointer `j = 0` to traverse the entire array.
+4. Check whether `nums[j]` is not equal to `val`.
+5. If the condition is true, copy `nums[j]` to `nums[i]`.
+6. Increment `i` after placing a valid element.
+7. If the element equals `val`, skip it without incrementing `i`.
+8. Return `i`, which represents the number of elements remaining.
 
----
+## C++ Solution
 
-## Problem 27: Remove Element
+```cpp
+class Solution {
+public:
+    int removeElement(vector<int>& nums, int val) {
+        int n = nums.size();
+        int i = 0;
 
-**Approach:**
+        for(int j = 0; j < n; j++) {
+            if(nums[j] != val) {
+                nums[i] = nums[j];
+                i++;
+            }
+        }
 
-I used two pointers, `i` and `j`, but with a different condition.
+        return i;
+    }
+};
+```
 
-- `j` traverses the complete array and checks each element.
-- `i` keeps track of the position where the next valid element should be placed.
-- If `nums[j] != val`, I copy the current element to `nums[i]` and increment `i`.
-- If the element equals the given value, I skip it.
-- Finally, I return `i`, which represents the number of elements that are not equal to `val`.
+## Complexity Analysis
 
-**Example:**
+- Time Complexity: O(n), because we traverse the array once.
+- Auxiliary Space Complexity: O(1), because we modify the original array without using extra space.
 
-Input: `nums = [0,1,2,2,3,0,4,2]`, `val = 2`
+## What I Learned
 
-Output: First 5 elements = `[0,1,3,0,4]`
+- How to use two pointers with different responsibilities.
+- How to use one pointer for traversing and another for placing valid elements.
+- How to remove a specific value from an array in-place.
+- Why we return `i` instead of `i + 1`.
 
-**Key Learning:** I understood how to remove specific elements without creating another array. I also learned the importance of starting the traversal pointer from index 0 to avoid skipping the first element.
+## Mistakes I Corrected
 
-**Time Complexity:** O(n)  
-**Space Complexity:** O(1)
-
----
-
-## Overall Learning
-
-Through these two problems, I practised:
-
-- Two Pointer technique
-- Array traversal
-- In-place array modification
-- Understanding read and write pointers
-- Managing array indices and return values
+- Initially started the traversal pointer `j` from index 1 instead of index 0.
+- Understood that starting from index 1 skips the first element.
+- Learned why `i` and `j` both start at 0 in this problem.
+- Understood the difference between returning `i` and `i + 1`.
 
