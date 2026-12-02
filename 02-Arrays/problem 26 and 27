@@ -1,26 +1,18 @@
-# LeetCode 26 – Remove Duplicates from Sorted Array
-
-**Topic:** Arrays  
-**Language:** C++  
-**Difficulty:** Easy
-
-## Problem Statement
-
+LeetCode 26 – Remove Duplicates from Sorted Array
+Topic: Arrays
+Language: C++
+Difficulty: Easy
+Problem Statement
 Given a sorted array, remove the duplicates in-place so that each unique element appears only once. Return the number of unique elements.
-
-## Approach
-
-1. Calculate the size of the array using `nums.size()`.
-2. Initialize a pointer `i = 0` to track the position of the last unique element.
-3. Start another pointer `j = 1` to traverse the array.
-4. Compare `nums[j]` with `nums[i]`.
-5. If both elements are different, increment `i` and place `nums[j]` at `nums[i]`.
+Approach
+1. Calculate the size of the array using nums.size().
+2. Initialize a pointer i = 0 to track the position of the last unique element.
+3. Start another pointer j = 1 to traverse the array.
+4. Compare nums[j] with nums[i].
+5. If both elements are different, increment i and place nums[j] at nums[i].
 6. If both elements are equal, skip the duplicate.
-7. Return `i + 1` to get the total number of unique elements.
-
-## C++ Solution
-
-```cpp
+7. Return i + 1 to get the total number of unique elements.
+C++ Solution
 class Solution {
 public:
     int removeDuplicates(vector<int>& nums) {
@@ -37,53 +29,38 @@ public:
         return i + 1;
     }
 };
-```
 
-## Complexity Analysis
 
+Complexity Analysis
 - Time Complexity: O(n), because we traverse the array once.
 - Auxiliary Space Complexity: O(1), because no extra array is used.
-
-## What I Learned
-
+What I Learned
 - How to use the Two Pointer technique.
 - How to remove duplicates without creating another array.
 - How sorted arrays help identify duplicate elements.
-- Why `i + 1` is returned instead of `i`.
-
-## Mistakes I Corrected
-
+- Why i + 1 is returned instead of i.
+Mistakes I Corrected
 - Initially confused the roles of the two pointers.
 - Made mistakes while understanding array indexing.
-- Learned why `j` starts from index 1.
+- Learned why j starts from index 1.
 - Understood how to track unique elements.
 
----
-
-# LeetCode 27 – Remove Element
-
-**Topic:** Arrays  
-**Language:** C++  
-**Difficulty:** Easy
-
-## Problem Statement
-
-Given an array of integers and an integer `val`, remove all occurrences of `val` in-place. Return the number of elements that are not equal to `val`.
-
-## Approach
-
-1. Calculate the size of the array using `nums.size()`.
-2. Initialize a pointer `i = 0` to track the position where the next valid element should be placed.
-3. Start another pointer `j = 0` to traverse the entire array.
-4. Check whether `nums[j]` is not equal to `val`.
-5. If the condition is true, copy `nums[j]` to `nums[i]`.
-6. Increment `i` after placing a valid element.
-7. If the element equals `val`, skip it.
-8. Return `i`, which represents the number of remaining elements.
-
-## C++ Solution
-
-```cpp
+LeetCode 27 – Remove Element
+Topic: Arrays
+Language: C++
+Difficulty: Easy
+Problem Statement
+Given an array of integers and an integer val, remove all occurrences of val in-place. Return the number of elements that are not equal to val.
+Approach
+1. Calculate the size of the array using nums.size().
+2. Initialize a pointer i = 0 to track the position where the next valid element should be placed.
+3. Start another pointer j = 0 to traverse the entire array.
+4. Check whether nums[j] is not equal to val.
+5. If the condition is true, copy nums[j] to nums[i].
+6. Increment i after placing a valid element.
+7. If the element equals val, skip it.
+8. Return i, which represents the number of remaining elements.
+C++ Solution
 class Solution {
 public:
     int removeElement(vector<int>& nums, int val) {
@@ -100,23 +77,18 @@ public:
         return i;
     }
 };
-```
 
-## Complexity Analysis
 
+Complexity Analysis
 - Time Complexity: O(n), because we traverse the array once.
 - Auxiliary Space Complexity: O(1), because no extra array is used.
-
-## What I Learned
-
+What I Learned
 - How to use the Two Pointer technique.
 - How to remove specific elements without creating another array.
 - How one pointer traverses the array while another places valid elements.
-- Why `i` is returned instead of `i + 1`.
-
-## Mistakes I Corrected
-
-- Initially started the traversal pointer `j` from index 1 instead of index 0.
+- Why i is returned instead of i + 1.
+Mistakes I Corrected
+- Initially started the traversal pointer j from index 1 instead of index 0.
 - Learned that starting from index 1 skips the first element.
 - Understood why both pointers start from index 0.
-- Understood the difference between returning `i` and `i + 1`.
+- Understood the difference between returning i and i + 1.
